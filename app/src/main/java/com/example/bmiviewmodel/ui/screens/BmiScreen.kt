@@ -12,10 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.bmiviewmodel.ui.theme.BmiViewModelTheme
 import androidx.compose.ui.unit.dp
+import com.example.bmiviewmodel.R
+import com.example.bmiviewmodel.ui.theme.BmiViewModelTheme
 import java.util.Locale
 
 @Composable
@@ -34,7 +36,7 @@ fun BmiScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Bmi calculator",
+            text = stringResource(R.string.bmi_title),
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -43,7 +45,7 @@ fun BmiScreen(
         OutlinedTextField(
             value = height,
             onValueChange = onHeightChange,
-            label = { Text("Height") },
+            label = { Text(stringResource(R.string.height_label)) },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Decimal
@@ -54,7 +56,7 @@ fun BmiScreen(
         OutlinedTextField(
             value = weight,
             onValueChange = onWeightChange,
-            label = { Text("Weight") },
+            label = { Text(stringResource(R.string.weight_label)) },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Decimal
@@ -64,9 +66,12 @@ fun BmiScreen(
 
         Text(
             text = if (bmi != null) {
-                "Your bmi is ${String.format(Locale.US, "%.1f", bmi)}"
+                stringResource(
+                    R.string.bmi_result,
+                    String.format(Locale.US, "%.1f", bmi)
+                )
             } else {
-                "Your bmi is —"
+                stringResource(R.string.bmi_empty)
             },
             modifier = Modifier.padding(start = 8.dp)
         )
@@ -86,4 +91,3 @@ fun BmiScreenPreview() {
         )
     }
 }
-
